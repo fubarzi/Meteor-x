@@ -1,0 +1,44 @@
+METEOR-X 4.0.2 - clean Windows 64-bit package
+================================================
+METEOR-X is free and open-source software under the GNU GPL v3.
+It is free to download and use. It is a modified version of
+MeteorRX, originally created by amateur radio operator and developer
+Stephan (9H2WB / F5OWB) for the Malta Amateur Radio League.
+This build includes a redesigned interface and additional features.
+Image enhancements can fix short black scan gaps in mapped and opened images.
+Fix missing scan lines also fills wider lost bands in decoded passes from image data on both sides.
+Enhancement choices are remembered when you reopen the menu or an image.
+It adds Airspy Mini / R2 support and fixes fine projection lines in daily mosaics.
+The station-weather header shows local conditions and does not respond to mouse presses.
+Set [gui] language = pt in meteorrx.ini for Português (Portugal).
+Click a row in Next passes to preview its route on the tracker for 15 seconds.
+The next-pass preview shows the route and peak without a gold footprint circle.
+Opening a .cadu now picks an image view supported by that recording.
+Live reception also picks an available view when the selected channels are absent.
+Existing INI files gain map_text_scale = 2.0 if the setting is missing;
+an existing custom value is kept.
+This setting changes city labels on received images and daily maps only;
+the live satellite tracker keeps its normal text size.
+Map overlays stay off empty pixels when image packets are missing.
+See LICENSE and README.md for the license and attribution.
+Corresponding source: https://github.com/fubarzi/Meteor-x
+
+1. Run the installer, or extract the entire portable ZIP to a writable folder.
+2. Edit meteorrx.ini with your station latitude, longitude and altitude_m.
+3. Connect a supported SDR and run METEOR-X.exe.
+4. Use Detect, configure gain, and start receiving when ready.
+   Automatic scheduling is off until you enable it in meteorrx.ini.
+
+For an Airspy Mini, install its WinUSB driver and keep SatDump or SDR++
+available with airspy.dll, or set airspy_dll_dir in meteorrx.ini.
+After upgrading, use Mosaics > Rebuild to refresh existing daily maps.
+
+This package contains fresh settings. It contains no received images,
+.cadu captures, mosaics, logs, receiver profiles or personal station data.
+In Image enhancements, Repair broad image gaps (estimated) can be switched
+on or off independently from Interpolate missing lines. It is on by default
+for the live view and saved PNGs after each pass. The filled pixels are
+illustrative; original .cadu frames are saved for exact reprocessing.
+Raw IQ recording and playback are absent.
+
+See README.md for detailed setup and driver instructions.

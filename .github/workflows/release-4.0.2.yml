@@ -1,0 +1,60 @@
+name: Publish METEOR-X 4.0.2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release-4.0.2.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'fubarzi/Meteor-x'
+    runs-on: windows-2025
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-build.txt
+      - name: Test image and receiver changes
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH = '_internal'
+          foreach ($test in @('test_airspy_source.py', 'test_image_gap_repair.py',
+                              'test_mosaic_raster.py', 'test_city_overlay_persistence.py')) {
+            python $test
+            if ($LASTEXITCODE -ne 0) { throw "$test failed" }
+          }
+      - name: Build and audit Windows packages
+        shell: pwsh
+        run: .\build_release.ps1
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $zip = 'METEOR-X-4.0.2-win64.zip'
+          $setup = 'METEOR-X-4.0.2-Setup-win64.exe'
+          $zipHash = (Get-FileHash $zip -Algorithm SHA256).Hash
+          $setupHash = (Get-FileHash $setup -Algorithm SHA256).Hash
+          $notes = @"
+          METEOR-X 4.0.2 removes the gold next-pass footprint circle while keeping the route and peak marker. It includes the 4.0.1 wide scan-gap repair, remembered enhancement settings, Airspy Mini / R2 support, and daily mosaic projection fixes.
+
+          The installer preserves an existing INI. Both packages contain fresh example settings and no received images, CADU captures, logs, receiver profiles, or personal station data. Configure your own station location before use.
+
+          Windows 64-bit downloads:
+          - ${zip}: portable package
+          - ${setup}: installer
+
+          SHA-256:
+          - ${zip}: $zipHash
+          - ${setup}: $setupHash
+          "@
+          Set-Content release-notes.txt $notes -Encoding utf8
+          gh release create v4.0.2 $zip $setup --target $env:GITHUB_SHA --title 'METEOR-X 4.0.2' --notes-file release-notes.txt --latest
