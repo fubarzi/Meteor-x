@@ -1,6 +1,6 @@
-# METEOR-X 4.0.2 — Meteor-M LRPT receiver
+# METEOR-X 4.0.3 — Meteor-M LRPT receiver
 
-Build **2026.12.01**. **METEOR-X is free and open-source software, based on MeteorRX and released under the GNU GPL v3. It is free to download and use.** This build adds Airspy Mini / R2 detection and streaming and fills narrow sampling gaps in daily mosaics. Image enhancements can fix black scan gaps in mapped and opened images, including wide lost bands in decoded passes by blending image data from both sides. Enhancement choices are remembered when images or menus are reopened. The next-pass tracker preview shows its route and peak without the gold footprint circle. It also has a redesigned fluorescent green interface, automatic mapped mosaics, and a live station-weather background. Live reception and opening a `.cadu` file select an available image view when the previous view needs a channel the recording does not contain. Coastline and city overlays stay off missing image pixels and retain their pass location when enhancements redraw the same image. The INI city text size affects received images and mosaics; live satellite tracker labels keep their normal text size. The header callsign size is configurable in the INI file, and its color follows the selected interface accent. The full-screen image viewer can save its displayed image as a PNG.
+Build **2026.12.03**. This update uses bilinear sampling for daily mosaics and keeps valid dark pixels in the projected swath. **METEOR-X is free and open-source software, based on MeteorRX and released under the GNU GPL v3. It is free to download and use.** This build adds Airspy Mini / R2 detection and streaming and fills narrow sampling gaps in daily mosaics. Image enhancements can fix black scan gaps in mapped and opened images, including wide lost bands in decoded passes by blending image data from both sides. Enhancement choices are remembered when images or menus are reopened. The next-pass tracker preview shows its route and peak without the gold footprint circle. It also has a redesigned fluorescent green interface, automatic mapped mosaics, and a live station-weather background. Live reception and opening a `.cadu` file select an available image view when the previous view needs a channel the recording does not contain. Coastline and city overlays stay off missing image pixels and retain their pass location when enhancements redraw the same image. The INI city text size affects received images and mosaics; live satellite tracker labels keep their normal text size. The header callsign size is configurable in the INI file, and its color follows the selected interface accent. The full-screen image viewer can save its displayed image as a PNG.
 
 A deliberately simple Windows application that does one thing: receive **Meteor-M N2-3 / N2-4 LRPT** imagery
 with an **RTL-SDR**, an **SDRplay RSP** (any model), a **HackRF One**, an **Airspy Mini / R2**, a **LimeSDR Mini** (1.x / 2.0) or a
@@ -90,6 +90,9 @@ clears when reception stops, so an old trace is not mistaken for a live signal.
 After each completed reception, METEOR-X builds separate north-up daytime colour
 and nighttime infrared maps from passes received on that local date. Scan lines
 are assigned by whether the sun is above the horizon at the swath centre.
+Projected scan cells use bilinear source sampling, and overlap edges are blended.
+Coverage comes from the received channel data so valid black display pixels do
+not turn into gaps in the map.
 The night map uses only channel 4 infrared data, inverted and contrast-stretched.
 Daytime colour maps use RGB 124 or RGB 123 when the required channels are present.
 RGB 124 uses channels 1, 2, and 4; RGB 123 uses 1, 2, and 3. A pass missing a
@@ -442,7 +445,7 @@ An externally captured baseband recording of an M2-3 / M2-4 pass is the next val
 
 ## 8. Building the executable
 
-The corresponding source for METEOR-X 4.0.2 is in this repository: the application modules are in
+The corresponding source for METEOR-X 4.0.3 is in this repository: the application modules are in
 `_internal/meteorrx/`, with bundled images and data in `_internal/assets/` and
 `_internal/meteorrx/data/`. The launchers and PyInstaller specifications are at the repository root.
 The Windows downloads are built programs; use the source tree to inspect or modify the software.
@@ -505,7 +508,7 @@ a browser).
 
 Original MeteorRX creator: Stephan, 9H2WB / F5OWB, an amateur radio operator and developer. Original copyright notice: Copyright (C) 2026 Stephan, 9H2WB / F5OWB — Malta Amateur Radio League (MARL).
 
-METEOR-X 4.0.2 (build 2026.12.01) is a modified version with a redesigned interface and additional features. It is free and open-source software released under the GNU General Public License, version 3. Credit for the original code remains with its original authors; credit for subsequent changes belongs to their contributors.
+METEOR-X 4.0.3 (build 2026.12.03) is a modified version with a redesigned interface and additional features. It is free and open-source software released under the GNU General Public License, version 3. Credit for the original code remains with its original authors; credit for subsequent changes belongs to their contributors.
 
 MeteorRX is **GPL-3.0** (`LICENSE`; algorithms derived from SatDump and meteor_decode/meteor_demod, GPL-3.0).
 Bundled components include:

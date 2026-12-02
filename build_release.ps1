@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location -LiteralPath $root
 $pythonExe = if ($env:METEOR_PYTHON) { $env:METEOR_PYTHON } else { (Get-Command python).Source }
-$version = '4.0.2'
+$version = '4.0.3'
 $zip = Join-Path $root "METEOR-X-$version-win64.zip"
 
 & $pythonExe -m PyInstaller --noconfirm --clean METEOR-X.spec

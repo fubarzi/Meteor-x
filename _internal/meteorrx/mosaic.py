@@ -202,25 +202,56 @@ def _fill_triangle(result, raw_result, opacity, covered, xy, valid, img, raw,
     right = min(width-1, int(math.floor(max(x0, x1, x2))))
     top = max(0, int(math.ceil(min(y0, y1, y2))))
     bottom = min(height-1, int(math.floor(max(y0, y1, y2))))
+    cell_r = min(r0, r1, r2)
+    cell_c = min(c0, c1, c2)
+    four_corners = valid[cell_r, cell_c] and valid[cell_r, cell_c+1] and \
+        valid[cell_r+1, cell_c] and valid[cell_r+1, cell_c+1]
     for y in range(top, bottom + 1):
         for x in range(left, right + 1):
-            if covered[y, x]:
-                continue
+            # Recompute forward-splatted pixels too; mixing rounded samples
+            # with interpolated holes creates stripes where the swath expands.
             b = ((x-x0)*(y2-y0) - (y-y0)*(x2-x0)) / det
             c = ((x1-x0)*(y-y0) - (y1-y0)*(x-x0)) / det
             a = 1.0 - b - c
             if min(a, b, c) < -1e-6:
                 continue
-            for channel in range(3):
-                result[y, x, channel] = (a*img[r0, c0, channel] +
-                                         b*img[r1, c1, channel] +
-                                         c*img[r2, c2, channel])
-                raw_result[y, x, channel] = (a*raw[r0, c0, channel] +
-                                             b*raw[r1, c1, channel] +
-                                             c*raw[r2, c2, channel])
-            opacity[y, x] = (a*edge_x[c0]*edge_y[r0] +
-                             b*edge_x[c1]*edge_y[r1] +
-                             c*edge_x[c2]*edge_y[r2])
+            if four_corners:
+                # The target pixel's position in this source scan cell is
+                # piecewise affine; sample its four corners bilinearly, as an
+                # inverse-mapped image warp does.
+                v = min(1.0, max(0.0, a*r0 + b*r1 + c*r2 - cell_r))
+                u = min(1.0, max(0.0, a*c0 + b*c1 + c*c2 - cell_c))
+                w00 = (1.0-v)*(1.0-u)
+                w01 = (1.0-v)*u
+                w10 = v*(1.0-u)
+                w11 = v*u
+                for channel in range(3):
+                    result[y, x, channel] = (
+                        w00*img[cell_r, cell_c, channel] +
+                        w01*img[cell_r, cell_c+1, channel] +
+                        w10*img[cell_r+1, cell_c, channel] +
+                        w11*img[cell_r+1, cell_c+1, channel])
+                    raw_result[y, x, channel] = (
+                        w00*raw[cell_r, cell_c, channel] +
+                        w01*raw[cell_r, cell_c+1, channel] +
+                        w10*raw[cell_r+1, cell_c, channel] +
+                        w11*raw[cell_r+1, cell_c+1, channel])
+                opacity[y, x] = (
+                    ((1.0-u)*edge_x[cell_c] + u*edge_x[cell_c+1]) *
+                    ((1.0-v)*edge_y[cell_r] + v*edge_y[cell_r+1]))
+            else:
+                # A triangle bordering missing data must not pull in the
+                # invalid fourth corner.
+                for channel in range(3):
+                    result[y, x, channel] = (a*img[r0, c0, channel] +
+                                             b*img[r1, c1, channel] +
+                                             c*img[r2, c2, channel])
+                    raw_result[y, x, channel] = (a*raw[r0, c0, channel] +
+                                                 b*raw[r1, c1, channel] +
+                                                 c*raw[r2, c2, channel])
+                opacity[y, x] = (a*edge_x[c0]*edge_y[r0] +
+                                 b*edge_x[c1]*edge_y[r1] +
+                                 c*edge_x[c2]*edge_y[r2])
             covered[y, x] = True
 
 
@@ -265,7 +296,7 @@ def _raster_pass(img, raw, track, scan_deg, bounds):
         pixels = img[start:stop]
         valid = (np.isfinite(lat) & np.isfinite(lon) &
                  (x >= 0) & (x < width) & (y >= 0) & (y < height) &
-                 (pixels.max(axis=2) > 0))
+                 (raw[start:stop].max(axis=2) > 0))
         source_valid[start:stop] = valid
         if not valid.any():
             continue
@@ -474,6 +505,7 @@ def _build_spec(output_dir: str, day: str, spec: str, period: str, log,
     _, _, _, _, _, _, width, height, _ = bounds
     canvas = np.zeros((height, width, 3), np.float32)
     raw_canvas = np.zeros_like(canvas)
+    canvas_covered = np.zeros((height, width), np.bool_)
     included = []
     for img, track, scan_deg, prefix, raw in sources:
         rendered = _raster_pass(img, raw, track, scan_deg, bounds)
@@ -481,7 +513,7 @@ def _build_spec(output_dir: str, day: str, spec: str, period: str, log,
             continue
         layer, raw_layer, alpha = rendered
         new = alpha > 0
-        existing = canvas.max(axis=2) > 0
+        existing = canvas_covered
         overlap = new & existing
         uncovered = new & ~existing
         if overlap.any():
@@ -491,6 +523,7 @@ def _build_spec(output_dir: str, day: str, spec: str, period: str, log,
                                    raw_layer[overlap] * weight)
         canvas[uncovered] = layer[uncovered]
         raw_canvas[uncovered] = raw_layer[uncovered]
+        canvas_covered |= new
         included.append(prefix)
     if not included:
         return None

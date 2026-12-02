@@ -1,4 +1,4 @@
-METEOR-X 4.0.2 - clean Windows 64-bit package
+METEOR-X 4.0.3 - clean Windows 64-bit package
 ================================================
 METEOR-X is free and open-source software under the GNU GPL v3.
 It is free to download and use. It is a modified version of
@@ -8,7 +8,7 @@ This build includes a redesigned interface and additional features.
 Image enhancements can fix short black scan gaps in mapped and opened images.
 Fix missing scan lines also fills wider lost bands in decoded passes from image data on both sides.
 Enhancement choices are remembered when you reopen the menu or an image.
-It adds Airspy Mini / R2 support and fixes fine projection lines in daily mosaics.
+It adds Airspy Mini / R2 support and uses bilinear projection sampling in daily mosaics.
 The station-weather header shows local conditions and does not respond to mouse presses.
 Set [gui] language = pt in meteorrx.ini for Português (Portugal).
 Click a row in Next passes to preview its route on the tracker for 15 seconds.
