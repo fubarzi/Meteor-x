@@ -4,8 +4,8 @@ Windows 64-bit receiver for Meteor-M LRPT weather satellite imagery.
 
 ## Clean downloads
 
-- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.3-overdrive-2026.12.10.6/METEOR-X-Overdrive-4.0.3-build-2026.12.10.6-Mosaic-Label-Size-Setup-win64.exe)
-- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.3-overdrive-2026.12.10.6/METEOR-X-Overdrive-4.0.3-build-2026.12.10.6-Mosaic-Label-Size-Portable-win64.zip)
+- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.3-overdrive-2026.12.10.6/METEOR-X-Overdrive-4.0.3-build-2026.12.10.6-Setup-win64.exe)
+- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.3-overdrive-2026.12.10.6/METEOR-X-Overdrive-4.0.3-build-2026.12.10.6-Portable-win64.zip)
 
 These packages contain build 2026.12.10.6. The portable ZIP contains the app, placeholder settings, a setup tutorial, licence files, and bundled drivers. It contains no personal station settings, receiver profiles, received images, CADU recordings, logs, or cache. The example station coordinates are 0, 0 and the callsign is `GROUND STATION`.
 
