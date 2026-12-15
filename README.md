@@ -4,35 +4,25 @@ Windows 64-bit receiver for Meteor-M LRPT weather satellite imagery.
 
 ## Clean downloads
 
-- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.3-overdrive-2026.12.11.11/METEOR-X-Overdrive-4.0.3-build-2026.12.11.11-Setup-win64.exe)
-- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.3-overdrive-2026.12.11.11/METEOR-X-Overdrive-4.0.3-build-2026.12.11.11-Portable-win64.zip)
-- [Source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.3-overdrive-2026.12.11.11/METEOR-X-Overdrive-4.0.3-build-2026.12.11.11-Source.zip)
+- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.5-overdrive-2026.12.15.5/METEOR-X-Overdrive-4.0.5-build-2026.12.15.5-Setup-win64.exe)
+- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.5-overdrive-2026.12.15.5/METEOR-X-Overdrive-4.0.5-build-2026.12.15.5-Portable-win64.zip)
+- [Source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.5-overdrive-2026.12.15.5/METEOR-X-Overdrive-4.0.5-build-2026.12.15.5-Source.zip)
 
-These packages contain build 2026.12.11.11. The portable ZIP contains the app, placeholder settings, a setup tutorial, licence files, and bundled drivers. It contains no personal station settings, receiver profiles, received images, CADU recordings, logs, or cache. The example station coordinates are 0, 0 and the callsign is `GROUND STATION`.
+These packages contain version 4.0.5, build 2026.12.15.5. The installer preserves an existing `meteorrx.ini`. The portable ZIP includes the app, generic INI, drivers, and documentation. The public packages contain no personal station settings, receiver profiles, recordings, images, logs, or cache. New installations start with example coordinates 0, 0 and callsign `GROUND STATION`.
 
-A **new installation** starts with those example settings. When the installer upgrades an existing installation, it preserves that installation's `meteorrx.ini`.
+## What's new
 
-## Build updates
+- Received images and daily composites offer all RGB channel orderings supported by their channels, along with named image products.
+- The weather header shows the nearby town beside the temperature. It uses station coordinates from the active INI, with an optional `town` override.
+- Day view has a more readable Next passes table.
+- TLEs refresh while the app stays open, and an older download cannot replace a newer cached TLE.
+- When the install directory is read-only, the bundled INI is copied to the per-user configuration directory on first run. The startup log and status-bar tooltip identify the active INI path.
 
-- A readable text report is saved in `Measurements` for each decoded pass. Measurement text files open in Notepad.
-- The image viewer includes channel views and composites for decoded CADU recordings.
-- Enhancement choices and city text sizes are remembered separately for received images and composites across app restarts.
-- Switching composite views temporarily skips infrared enhancement where it does not apply, while keeping the selection for other views.
-- The earlier image updates remain included.
-
-## Image updates
-
-- A cyan dot marks the configured station location on geolocated received images and mosaics when it falls inside coverage. The configured callsign appears beside the dot.
-- **Image enhancements > Display home location** shows or hides the dot and callsign. **Rotate image 180 degrees** rotates the preview and saved enhanced copy.
-- City and callsign labels use clearer text with a dark outline. The callsign follows the city label size, including the mosaic viewer's city size setting.
-- Image-gap repair from build 2026.12.10.1 is included. Repaired pixels are estimates; the original CADU data is the source for reprocessing.
-
-Read the [setup and first-reception tutorial](TUTORIAL.md) before receiving.
+Read the [setup and first-reception tutorial](TUTORIAL.md) before receiving. See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) for licensing and attribution.
 
 ## SHA-256
 
-- Installer: `8906295FD40ECC6C945CBCE39BF02655939838EF66F834ED83876F68EE08D328`
-- Portable ZIP: `740D1728BA46505D5745F8E9A516F5C8EE660B47DEFD0F6061FA117BCDF2019A`
-- Source ZIP: `8C7E4D9C38ADC28F735F6D9732E33E5CD1C2B34EF7FAAA1FC5F2AA4288B1334F`
+- Installer: `8A300E6108D8B6489025C2CF76DEBB1A645B279E21AB4B467A829FA17B474144`
+- Portable ZIP: `2ADBB2100C4A8186B00404F973B7BD3DF55525847A116384B7897F25CAE238B1`
+- Source ZIP: `7199E421629DFE5D568AEC2D0B85AABB88F96E1D10084362B06DF46BBC50C28A`
 
-See [LICENSE](LICENSE), [third-party notices](THIRD_PARTY_NOTICES.md), and the driver `SOURCE.txt` files included with the downloads for licensing and attribution.

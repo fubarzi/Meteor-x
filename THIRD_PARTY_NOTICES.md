@@ -1,20 +1,18 @@
 # Third-party notices
 
-MeteorRX is licensed under the **MeteorRX License 2.0** (see `LICENSE`) — free-to-use
-amateur-radio software, not open-source.
+The application package includes the **GNU General Public License version 3**
+in `LICENSE`.
 
 Copyright (C) 2026 Stephan, 9H2WB / F5OWB.
 
-MeteorRX bundles the third-party components listed below. Each remains under its own licence; the
-MeteorRX License applies only to the Author's own work, not to these components.
+MeteorRX bundles the third-party components listed below. Each remains under
+its own licence.
 
 ## Algorithms
 
 The **demodulation and timing-recovery chain** — polyphase channelizer, OQPSK demodulator (Farrow
-interpolator, AGC, FLL, RRC, Costas loop, Mueller & Müller timing recovery) — is an independent
-implementation by the Author, in C (`meteorrx/_dspnative`) and Python, written from public
-specifications: the CCSDS recommendations for TM synchronization and channel coding (CCSDS 131.0-B),
-the published Meteor-M LRPT signal description, and standard DSP textbook algorithms. The open-source
+interpolator, AGC, FLL, RRC, Costas loop, Mueller & Müller timing recovery) — is implemented in
+Python with Numba. It follows the published CCSDS and Meteor-M LRPT specifications. The open-source
 decoders **SatDump** and **meteor_demod / meteor_decode** (dbdexter-dev) were consulted for signal
 parameters and for cross-checking decoded output.
 
@@ -23,23 +21,18 @@ and the Reed-Solomon (255,223) codec — are an independent implementation of th
 channel-coding standard** (CCSDS 131.0-B), whose field polynomial, dual basis, first consecutive root
 and primitive element fully determine the codec.
 
-## Development and test only (NOT part of a release build)
-
-| Component | Licence | Use |
-|---|---|---|
-| Numba, llvmlite | BSD-2-Clause | Reference DSP backend used only in an uncompiled source checkout (`meteorrx/_dsp_ref.py`) to validate the native kernels. Not shipped. |
-| `tests/data/meteor_m2_real_soft.npz` | derived from a recording under the MIT licence (github.com/lar-tech/satellite-decoder) | Test vector. Not shipped. |
-
 ## Map overlay data (bundled in `meteorrx/data/`)
 
 | File | Content | Licence | Source |
 |---|---|---|---|
 | `coastline.bin.gz` | Natural Earth 1:10m coastline, packed to float32 polylines | Public domain | https://www.naturalearthdata.com |
 | `cities.tsv.gz` | GeoNames populated places ≥ 50 000 inhabitants | CC BY 4.0 | https://www.geonames.org |
+| `towns.tsv.gz` | GeoNames cities500 populated places for the weather header location label | CC BY 4.0 | https://download.geonames.org/export/dump/ |
 | `font.bin.gz` | DejaVu Sans Bold 15 px, baked to 1-bit glyphs | DejaVu Fonts License (permissive) | https://dejavu-fonts.github.io |
 
-The GeoNames attribution required by CC BY 4.0 is shown in the application whenever the overlays are
-used (`meteorrx.overlay.ATTRIBUTION`).
+The GeoNames attribution required by CC BY 4.0 is shown in the application when
+overlays are used (`meteorrx.overlay.ATTRIBUTION`) and in the weather header
+tooltip when a location name is shown.
 
 ## Bundled in the Windows package
 
@@ -49,6 +42,7 @@ used (`meteorrx.overlay.ATTRIBUTION`).
 | `zadig.exe` — Zadig 2.9 (libwdi v1.5.1), signed by Akeo Consulting | GPL-3.0 | https://github.com/pbatard/libwdi (tag v1.5.1) |
 | Python 3.12 runtime | PSF License | https://www.python.org |
 | NumPy | BSD-3-Clause | https://numpy.org |
+| Numba, llvmlite | BSD-2-Clause | https://numba.pydata.org |
 | PySide6 / Qt 6 | LGPL-3.0 | https://www.qt.io/qt-for-python |
 | sgp4 | MIT | https://pypi.org/project/sgp4/ |
 | certifi | MPL-2.0 | https://pypi.org/project/certifi/ |
