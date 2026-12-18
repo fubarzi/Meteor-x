@@ -1,6 +1,6 @@
 # METEOR-X Overdrive: Windows setup and first reception
 
-This guide covers METEOR-X Overdrive 4.0.10, build 2026.12.18.1, for Windows 64-bit. It receives and decodes Meteor-M LRPT imagery with a supported SDR. The installer bundles the RTL-SDR Blog V3/V4 driver.
+This guide covers METEOR-X Overdrive 4.0.11, build 2026.12.18.2, for Windows 64-bit. It receives and decodes Meteor-M LRPT imagery with a supported SDR. The installer bundles the RTL-SDR Blog V3/V4 driver.
 
 ## 1. Download and install
 
