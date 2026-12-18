@@ -21,7 +21,9 @@ The supplied settings contain `latitude = 0`, `longitude = 0`, and `callsign = G
 
 Connect the antenna and SDR, then use **Detect** in METEOR-X to select the receiver. Choose a suitable gain for your antenna setup. The package defaults to automatic RTL gain and **Bias-T off**. Enable Bias-T only if your connected preamp needs power from the SDR and is rated for it. Your saved receiver settings may differ from the package defaults.
 
-For **Airspy Mini**, connect it, press **Detect**, and select the Airspy profile. The supplied 3 MS/s rate and sensitivity gain 10 are starting points. For **HackRF One**, install its WinUSB USB driver if Windows has not already done so, then press **Detect** and select the HackRF profile. The bundled library runs it at 2.4 MS/s by default.\r\n\r\nThe included example tuner centre is 137.900 MHz. Check the active satellite and frequency before a pass; frequencies and operating modes can change. Keep TLE data current so the pass predictions are useful.
+For **Airspy Mini**, connect it, press **Detect**, and select the Airspy profile. The supplied 3 MS/s rate and sensitivity gain 10 are starting points. For **HackRF One**, install its WinUSB USB driver if Windows has not already done so, then press **Detect** and select the HackRF profile. The bundled library runs it at 2.4 MS/s by default.
+
+The included example tuner centre is 137.900 MHz. Check the active satellite and frequency before a pass; frequencies and operating modes can change. Keep TLE data current so the pass predictions are useful.
 
 ## 4. Receive a pass
 
@@ -38,3 +40,4 @@ Build 2026.12.10.1 adds a second repair pass for overlapping gaps in the two vis
 The release notes list SHA-256 checksums for the installer, portable ZIP, and source ZIP. In PowerShell, run `Get-FileHash -Algorithm SHA256 .\<downloaded-file>` and compare the result before installing.
 
 See the package's `LICENSE`, `THIRD_PARTY_NOTICES.md`, and driver `SOURCE.txt` files for licensing and attribution.
+
