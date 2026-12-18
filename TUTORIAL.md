@@ -1,6 +1,6 @@
 # METEOR-X Overdrive: Windows setup and first reception
 
-This guide covers METEOR-X Overdrive 4.0.13, build 2026.12.19.1, for Windows 64-bit. It receives and decodes Meteor-M LRPT imagery with a supported SDR. The installer bundles the RTL-SDR Blog V3/V4, Airspy Mini / R2, and HackRF One host libraries.
+This guide covers METEOR-X Overdrive 4.0.14, build 2026.12.19.2, for Windows 64-bit. It receives and decodes Meteor-M LRPT imagery with a supported SDR. The installer bundles the RTL-SDR Blog V3/V4, Airspy Mini / R2, and HackRF One host libraries.
 
 ## 1. Download and install
 
@@ -11,7 +11,7 @@ If Windows has no WinUSB driver for your RTL-SDR, open **Drivers > Install the W
 
 ## 2. Set your station
 
-Close METEOR-X, then edit `meteorrx.ini` beside the EXE. Under `[station]`, replace the placeholder `latitude`, `longitude`, `altitude_m`, and `callsign` values with your own. Latitude and longitude are decimal degrees; altitude is metres. Leave `town` blank to show the nearest town from those coordinates, or enter a town name to override it. Save the file and reopen the app.
+Close METEOR-X, then edit `meteorrx.ini` beside the EXE. Under `[station]`, replace the placeholder `latitude`, `longitude`, `altitude_m`, and `callsign` values with your own. Latitude and longitude are decimal degrees; altitude is metres. Leave `town` blank to show the nearest town from those coordinates, or enter a town name to override it. Save the file and reopen the app. The globe in the empty Received image panel centres on these coordinates and marks your station; its label uses `town` when set, otherwise the nearest town or your callsign.
 
 If the install folder is read-only, METEOR-X uses `%LOCALAPPDATA%\MeteorRX\meteorrx.ini` instead. Hover over the status bar to see which INI is active, then edit that file.
 
