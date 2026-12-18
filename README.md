@@ -4,13 +4,15 @@ Windows 64-bit receiver for Meteor-M LRPT weather satellite imagery.
 
 ## Clean downloads
 
-- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.10-overdrive-2026.12.18.1/METEOR-X-Overdrive-4.0.10-build-2026.12.18.1-Setup-win64.exe)
-- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.10-overdrive-2026.12.18.1/METEOR-X-Overdrive-4.0.10-build-2026.12.18.1-Portable-win64.zip)
-- [Source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.10-overdrive-2026.12.18.1/METEOR-X-Overdrive-4.0.10-build-2026.12.18.1-Source.zip)
+- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.11-overdrive-2026.12.18.2/METEOR-X-Overdrive-4.0.11-build-2026.12.18.2-Setup-win64.exe)
+- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.11-overdrive-2026.12.18.2/METEOR-X-Overdrive-4.0.11-build-2026.12.18.2-Portable-win64.zip)
+- [Source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.11-overdrive-2026.12.18.2/METEOR-X-Overdrive-4.0.11-build-2026.12.18.2-Source.zip)
 
-These packages contain version 4.0.10, build 2026.12.18.1. The installer preserves an existing `meteorrx.ini`. The portable ZIP includes the app, generic INI, drivers, and documentation. The public packages contain no personal station settings, receiver profiles, recordings, images, logs, or cache. New installations start with example coordinates 0, 0 and callsign `GROUND STATION`.
+These packages contain version 4.0.11, build 2026.12.18.2. The installer preserves an existing `meteorrx.ini`. The portable ZIP includes the app, generic INI, drivers, and documentation. The public packages contain no personal station settings, receiver profiles, recordings, images, logs, or cache. New installations start with example coordinates 0, 0 and callsign `GROUND STATION`.
 
 ## What's new
+
+- The Next passes panel text now uses the next satellite's colour: green for M2-3 and blue for M2-4.
 
 - The empty Received Image panel shows a larger METEOR satellite downlink scene with Australia, a dish, and RTL-SDR receivers. The “AWAITING IMAGE DOWNLINK” prompt remains below it.
 - The tracker colours the next-pass preview green for M2-3 and blue for M2-4.
@@ -22,7 +24,7 @@ Read the [setup and first-reception tutorial](TUTORIAL.md) before receiving. See
 
 ## SHA-256
 
-- Installer: `B5FE32E7C8DAF076DA24FFE0BAC0B8B58D933D5FBB5264EE20DE022454835009`
-- Portable ZIP: `3239446701FB6080C16ED229162E4737F6F575B61CA5DB419DBBBCFD5FCB27CF`
-- Source ZIP: `B52CDF03B38C423C00F08C29EAD0494FF514A5A92E9C2CE87AC9DF36C7E3D1E5`
+- Installer: `3BF00FB81F0327C639912AE6082C10F427613A63054A0DF38BF7056F8301189B`
+- Portable ZIP: `CAF36C3EA097D94EBB20DEEBDDCA9B276BD7981FE2B9F96176F07539B5201FB6`
+- Source ZIP: `A247F82805C8F3F94AE2430EBEC43592B3115E58CEB8F608A35285EEBAE48C9C`
 
