@@ -1,6 +1,6 @@
 # METEOR-X Overdrive: Windows setup and first reception
 
-This guide covers METEOR-X Overdrive 4.0.12, build 2026.12.18.3, for Windows 64-bit. It receives and decodes Meteor-M LRPT imagery with a supported SDR. The installer bundles the RTL-SDR Blog V3/V4 driver.
+This guide covers METEOR-X Overdrive 4.0.13, build 2026.12.19.1, for Windows 64-bit. It receives and decodes Meteor-M LRPT imagery with a supported SDR. The installer bundles the RTL-SDR Blog V3/V4, Airspy Mini / R2, and HackRF One host libraries.
 
 ## 1. Download and install
 
@@ -21,7 +21,7 @@ The supplied settings contain `latitude = 0`, `longitude = 0`, and `callsign = G
 
 Connect the antenna and SDR, then use **Detect** in METEOR-X to select the receiver. Choose a suitable gain for your antenna setup. The package defaults to automatic RTL gain and **Bias-T off**. Enable Bias-T only if your connected preamp needs power from the SDR and is rated for it. Your saved receiver settings may differ from the package defaults.
 
-The included example tuner centre is 137.900 MHz. Check the active satellite and frequency before a pass; frequencies and operating modes can change. Keep TLE data current so the pass predictions are useful.
+For **Airspy Mini**, connect it, press **Detect**, and select the Airspy profile. The supplied 3 MS/s rate and sensitivity gain 10 are starting points. For **HackRF One**, install its WinUSB USB driver if Windows has not already done so, then press **Detect** and select the HackRF profile. The bundled library runs it at 2.4 MS/s by default.\r\n\r\nThe included example tuner centre is 137.900 MHz. Check the active satellite and frequency before a pass; frequencies and operating modes can change. Keep TLE data current so the pass predictions are useful.
 
 ## 4. Receive a pass
 
