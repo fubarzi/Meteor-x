@@ -39,6 +39,10 @@ tooltip when a location name is shown.
 | Component | Licence | Source |
 |---|---|---|
 | `rtlsdr.dll` — RTL-SDR Blog driver library v1.3.6 (x64) | GPL-2.0-or-later | https://github.com/rtlsdrblog/rtl-sdr-blog (tag v1.3.6) |
+| `airspy.dll` — Airspy Mini / R2 library (x64), from SatDump | BSD-3-Clause and MIT components | https://github.com/airspy/airspyone_host |
+| `hackrf.dll` — HackRF One library (x64), from SatDump | BSD-3-Clause | https://github.com/greatscottgadgets/hackrf |
+| `libusb-1.0.dll` — USB library for Airspy and HackRF | LGPL-2.1-or-later | https://github.com/libusb/libusb |
+| `pthreadVC3.dll` — pthreads-win32 | LGPL | https://sourceware.org/pthreads-win32/ |
 | `zadig.exe` — Zadig 2.9 (libwdi v1.5.1), signed by Akeo Consulting | GPL-3.0 | https://github.com/pbatard/libwdi (tag v1.5.1) |
 | Python 3.12 runtime | PSF License | https://www.python.org |
 | NumPy | BSD-3-Clause | https://numpy.org |
@@ -53,16 +57,17 @@ and is identified, with SHA-256 checksums, in the `SOURCE.txt` file shipped besi
 package. `zadig.exe` runs as a separate program; `rtlsdr.dll` is loaded dynamically at runtime. These
 components are not part of the Author's work and remain under their own licences.
 
+The Airspy and HackRF libraries are also loaded dynamically at runtime. Their
+sources, binary SHA-256 hashes and license locations are recorded in the
+`drivers/airspy` and `drivers/hackrf` folders. The Airspy license text and
+libusb LGPL text are included there.
+
 **LGPL component.** Qt / PySide6 is used as a dynamically-linked library under the LGPL-3.0; a user
 may replace it with a compatible version. Its source is available at the URL above.
 
 ## Used from other installed programs (not distributed)
 
 - SDRplay API 3.x (`sdrplay_api.dll`, proprietary, installed separately from sdrplay.com)
-- `hackrf.dll` (GPL-2.0) and `LimeSuite.dll` (Apache-2.0) of an SDR program the user has installed
-  (SatDump, SDR++, PothosSDR). MeteorRX loads them if present but does not distribute them.
-- `airspy.dll` (libairspy) and `airspyhf.dll` (libairspyhf), from the Airspy project, of an installed
-  SDR program (SatDump, SDR++, PothosSDR). Used by the **experimental** Airspy backends; MeteorRX loads
-  them if present but does not distribute them. See github.com/airspy/airspyone_host and
-  github.com/airspy/airspyhf for their sources and licences.
+- `LimeSuite.dll` (Apache-2.0) of an SDR program the user has installed
+  (SatDump, SDR++, PothosSDR). MeteorRX loads it if present but does not distribute it.
 
