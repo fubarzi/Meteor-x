@@ -4,14 +4,15 @@ Windows 64-bit receiver for Meteor-M LRPT weather satellite imagery.
 
 ## Clean downloads
 
-- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.20-overdrive-2026.12.20.6/METEOR-X-Overdrive-4.0.20-build-2026.12.20.6-Setup-win64.exe)
-- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.20-overdrive-2026.12.20.6/METEOR-X-Overdrive-4.0.20-build-2026.12.20.6-Portable-win64.zip)
-- [Source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.20-overdrive-2026.12.20.6/METEOR-X-Overdrive-4.0.20-build-2026.12.20.6-Source.zip)
+- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.21-overdrive-2026.12.20.7/METEOR-X-Overdrive-4.0.21-build-2026.12.20.7-Setup-win64.exe)
+- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.21-overdrive-2026.12.20.7/METEOR-X-Overdrive-4.0.21-build-2026.12.20.7-Portable-win64.zip)
+- [Source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.21-overdrive-2026.12.20.7/METEOR-X-Overdrive-4.0.21-build-2026.12.20.7-Source.zip)
 
-These packages contain version 4.0.20, build 2026.12.20.6. The installer preserves an existing `meteorx.ini`. The portable ZIP includes the app, generic INI, drivers, and documentation. The public packages contain no personal station settings, receiver profiles, recordings, images, logs, or cache. New installations start with example coordinates 0, 0 and callsign `GROUND STATION`.
+These packages contain version 4.0.21, build 2026.12.20.7. The installer preserves an existing `meteorx.ini`. The portable ZIP includes the app, generic INI, drivers, and documentation. The public packages contain no personal station settings, receiver profiles, recordings, images, logs, or cache. New installations start with example coordinates 0, 0 and callsign `GROUND STATION`.
 
 ## What's new
 
+- **Night IR (Channel 4)** shows the infrared picture from a 1/2/4 night pass. Select it from the Received image **View** dropdown; it uses channel 4 alone so the dark visible channels do not obscure the image.
 - **Edit > Crop** saves the selected part of a received image with optional pass information watermark and shows the crop in the Received image panel.
 - **Enhancements > Composite city size** now runs from 1 (smallest) to 10. City names use a clearer font without black backgrounds.
 - Existing `meteorrx.ini` settings migrate to `meteorx.ini` automatically.
@@ -29,7 +30,7 @@ Read the [setup and first-reception tutorial](TUTORIAL.md) before receiving. See
 
 ## SHA-256
 
-- Installer: `BDAAFFDC1391F946588D6F59A3F43CF87CECD3F8E75054F3AB2ABB106DFAD713`
-- Portable ZIP: `DBA029EE6F13BCF867CB1BD3D96D2E415C4772D83996B7DDE25518ECCDE6B285`
-- Source ZIP: `5D7E1E14538C5576FAFC7B1531EC45309CBC956DFD846C0DC3F7418EFB694A03`
+- Installer: `7B69DB326C8027937EBE551C9A8C045A785A907791765C36F6483CA411DA879B`
+- Portable ZIP: `7CEA08915734873FF2B597FEFC577649A2E222E820019754F4B40D02DFB12A36`
+- Source ZIP: `37A5B4F84ECF2D13ADBC1314600EFCA64228EE8212364A186F27879FCBD6937B`
 
