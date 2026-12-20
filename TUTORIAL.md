@@ -1,6 +1,6 @@
 # METEOR-X Overdrive: Windows setup and first reception
 
-This guide covers METEOR-X Overdrive 4.0.20, build 2026.12.20.6, for Windows 64-bit. It receives and decodes Meteor-M LRPT imagery with a supported SDR. The installer bundles the RTL-SDR Blog V3/V4, Airspy Mini / R2, and HackRF One host libraries.
+This guide covers METEOR-X Overdrive 4.0.21, build 2026.12.20.7, for Windows 64-bit. It receives and decodes Meteor-M LRPT imagery with a supported SDR. The installer bundles the RTL-SDR Blog V3/V4, Airspy Mini / R2, and HackRF One host libraries.
 
 ## 1. Download and install
 
@@ -32,6 +32,8 @@ Select a predicted Meteor-M pass and press **Start**. The signal indicator shows
 Automatic scheduling is **off** in the supplied settings. Enable it in the app's configuration when you want unattended passes, and leave the app and receiver running. After a pass, look in the output folder for saved images and `.cadu` data.
 
 ## 5. Edit and save images
+
+For a night pass containing channels 1, 2, and 4, choose **Night IR (Channel 4)** from the Received image **View** dropdown. This displays the infrared channel alone. The visible channels 1 and 2 may appear dark at night. A pass with only channels 1, 2, and 3 cannot produce the Night IR view because it has no channel 4 data.
 
 Use **Edit > Crop** to select part of the image currently shown in the Received image panel. The cropped result appears in that panel and is saved with the pass-information watermark at the bottom when the watermark option is enabled in Enhancements.
 
