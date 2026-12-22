@@ -4,15 +4,18 @@ Windows 64-bit receiver for Meteor-M LRPT weather satellite imagery.
 
 ## Clean downloads
 
-- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.21.3/METEOR-X-Overdrive-4.0.22-build-2026.12.21.3-Setup-win64.exe)
-- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.21.3/METEOR-X-Overdrive-4.0.22-build-2026.12.21.3-Portable-win64.zip)
-- [Source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.21.3/METEOR-X-Overdrive-4.0.22-build-2026.12.21.3-Source.zip)
+- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.22.7/METEOR-X-Overdrive-4.0.22-build-2026.12.22.7-Setup-win64.exe)
+- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.22.7/METEOR-X-Overdrive-4.0.22-build-2026.12.22.7-Portable-win64.zip)
+- [Source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.22.7/METEOR-X-Overdrive-4.0.22-build-2026.12.22.7-Source.zip)
 
-These packages contain version 4.0.22, build 2026.12.21.3. The installer preserves an existing `meteorx.ini`. The portable ZIP includes the app, generic INI, drivers, and documentation. The public packages contain no personal station settings, receiver profiles, recordings, images, logs, or cache. New installations start with example coordinates 0, 0 and callsign `GROUND STATION`.
+These packages contain version 4.0.22, build 2026.12.22.7. The installer preserves an existing `meteorx.ini`. The portable ZIP includes the app, generic INI, drivers, and documentation. The public packages contain no personal station settings, receiver profiles, recordings, images, logs, or cache. New installations start with example coordinates 0, 0 and callsign `GROUND STATION`.
 
 ## What's new
 
-- **Night IR (Channel 4)** shows the infrared picture from a 1/2/4 night pass. Select it from the Received image **View** dropdown; it uses channel 4 alone so the dark visible channels do not obscure the image.
+- **Heat-style false colour** is in the Received image View dropdown. Its orange-to-light key is relative, not calibrated temperature, and remains on cropped exports.
+- **Snow/Ice Contrast (Experimental)** highlights possible snow or ice on daylight passes with channels 1, 2, and 3; clouds can look similar.
+- **Night IR** is selected automatically when visible channels are dark and channel 4 is available. Manual View selection remains available.
+- The crop window uses smaller mouse-wheel zoom steps.
 - **Edit > Crop** saves the selected part of a received image with optional pass information watermark and shows the crop in the Received image panel.
 - **Enhancements > Composite city size** now runs from 1 (smallest) to 10. City names use a clearer font without black backgrounds.
 - Existing `meteorrx.ini` settings migrate to `meteorx.ini` automatically.
@@ -30,7 +33,7 @@ Read the [setup and first-reception tutorial](TUTORIAL.md) before receiving. See
 
 ## SHA-256
 
-- Installer: `B5A257D7F482578F4BC0115E21A00C4ECA163D4466692AF5BFA1F055A1802495`
-- Portable ZIP: `FD9B72C7B6EF1426D0B5E4AEBE165789BA4BA440833DBD3BB6DB03EDF95BD726`
-- Source ZIP: `725F32064E03AD1797921A41CF574CFB1039BD341E5EE97E519C96EBB1FF9B32`
+- Installer: `EDE6D862F153E84CFEC5CACA046A3E8CAEEEA8A7FC54CC6CAA77EAD6B2EAB8EC`
+- Portable ZIP: `D87F4996B89944FF4DF2248FABA96FA825DCC6182E35D871D375E9FEAF8D7329`
+- Source ZIP: `D6460DF425FC1E1CC562D1E1712D820F8B4C1F1C922F82F0A3D1B1039C0112C3`
 
