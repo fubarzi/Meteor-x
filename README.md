@@ -4,14 +4,17 @@ Windows 64-bit receiver for Meteor-M LRPT weather satellite imagery.
 
 ## Clean downloads
 
-- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.22.7/METEOR-X-Overdrive-4.0.22-build-2026.12.22.7-Setup-win64.exe)
-- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.22.7/METEOR-X-Overdrive-4.0.22-build-2026.12.22.7-Portable-win64.zip)
-- [Source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.22.7/METEOR-X-Overdrive-4.0.22-build-2026.12.22.7-Source.zip)
+- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.22.9/METEOR-X-Overdrive-4.0.22-build-2026.12.22.9-Setup-win64.exe)
+- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.22.9/METEOR-X-Overdrive-4.0.22-build-2026.12.22.9-Portable-win64.zip)
+- [Source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-overdrive-2026.12.22.9/METEOR-X-Overdrive-4.0.22-build-2026.12.22.9-Source.zip)
 
-These packages contain version 4.0.22, build 2026.12.22.7. The installer preserves an existing `meteorx.ini`. The portable ZIP includes the app, generic INI, drivers, and documentation. The public packages contain no personal station settings, receiver profiles, recordings, images, logs, or cache. New installations start with example coordinates 0, 0 and callsign `GROUND STATION`.
+These packages contain version 4.0.22, build 2026.12.22.9. The installer preserves an existing `meteorx.ini`. The portable ZIP includes the app, generic INI, drivers, and documentation. The public packages contain no personal station settings, receiver profiles, recordings, images, logs, or cache. New installations start with example coordinates 0, 0 and callsign `GROUND STATION`.
 
 ## What's new
 
+- The Received image **View** menu greys out any RGB view, product, or channel unavailable for the current live decode or opened `.cadu` file.
+- **RGB 123** stays listed but is only selectable when channel 3 was transmitted.
+- When a new pass lacks the selected view's channels, METEOR-X selects an available view automatically.
 - **Heat-style false colour** is in the Received image View dropdown. Its orange-to-light key is relative, not calibrated temperature, and remains on cropped exports.
 - **Snow/Ice Contrast (Experimental)** highlights possible snow or ice on daylight passes with channels 1, 2, and 3; clouds can look similar.
 - **Night IR** is selected automatically when visible channels are dark and channel 4 is available. Manual View selection remains available.
@@ -33,7 +36,7 @@ Read the [setup and first-reception tutorial](TUTORIAL.md) before receiving. See
 
 ## SHA-256
 
-- Installer: `EDE6D862F153E84CFEC5CACA046A3E8CAEEEA8A7FC54CC6CAA77EAD6B2EAB8EC`
-- Portable ZIP: `D87F4996B89944FF4DF2248FABA96FA825DCC6182E35D871D375E9FEAF8D7329`
-- Source ZIP: `D6460DF425FC1E1CC562D1E1712D820F8B4C1F1C922F82F0A3D1B1039C0112C3`
+- Installer: `D07F999E24D13C027531FE95A458EFE3698E58CE759961921E1D2BC6565D70C7`
+- Portable ZIP: `FBC76CFDC9BFC0BBEBA387F90EA813E5101F4F5195BB360D142B60299DF9B1DF`
+- Source ZIP: `1AD936F15B1B972D833A0E7464048307F2C2082E3291E45ABBEF309D8FE44CC2`
 
