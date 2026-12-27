@@ -4,12 +4,16 @@ Windows 64-bit receiver for Meteor-M LRPT weather satellite imagery.
 
 ## Current clean build
 
-- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-clean-2026.12.26.13/METEOR-X-4.0.22-build-2026.12.26.13-Clean-Setup-win64.exe)
-- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-clean-2026.12.26.13/METEOR-X-4.0.22-build-2026.12.26.13-Clean-Portable-win64.zip)
-- [Full source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-clean-2026.12.26.13/METEOR-X-4.0.22-build-2026.12.26.13-Clean-Source.zip)
-- [Release notes](https://github.com/fubarzi/Meteor-x/releases/tag/v4.0.22-clean-2026.12.26.13)
+- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-clean-2026.12.26.14/METEOR-X-4.0.22-build-2026.12.26.14-Clean-Setup-win64.exe)
+- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-clean-2026.12.26.14/METEOR-X-4.0.22-build-2026.12.26.14-Clean-Portable-win64.zip)
+- [Full source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v4.0.22-clean-2026.12.26.14/METEOR-X-4.0.22-build-2026.12.26.14-Clean-Source.zip)
+- [Release notes](https://github.com/fubarzi/Meteor-x/releases/tag/v4.0.22-clean-2026.12.26.14)
 
-Version 4.0.22, build 2026.12.26.13. New installations start on the 2050 Command Deck. The installer preserves an existing `meteorx.ini`; the portable ZIP uses separate settings. These public packages use generic station settings and contain no personal station details, receiver profiles, recordings, images, logs, or cache.
+Version 4.0.22, build 2026.12.26.14. New installations start on the 2050 Command Deck. The installer preserves an existing `meteorx.ini`; the portable ZIP uses separate settings. These public packages use generic station settings and contain no personal station details, receiver profiles, recordings, images, logs, or cache.
+
+## Weather temperature
+
+To show a nearby measured temperature, set `[weather] bom_observation` in `meteorx.ini` to a Bureau of Meteorology observation feed code. The weather header then shows the station name and local observation time. It refreshes every 10 minutes and labels the Open-Meteo estimate when the station observation is unavailable or stale. The condition and wind continue to use Open-Meteo.
 
 ## 2050 workspace
 
@@ -23,8 +27,8 @@ Set your station coordinates in `meteorx.ini` before using automatic pass schedu
 
 ## SHA-256
 
-- Installer: `3027C04034E0090B9FC6D9197D5B872C960D56BF956365F62B076BF484089438`
-- Portable ZIP: `94295C0C2F85E8EA26F91A6A55B170E9A937B87BAEE81CD652C4E0F440B0AE68`
-- Source ZIP: `B9DAEC09B81378F710C9C31684C15615B0722C49052CBAD067726E0972455A5A`
+- Installer: `59D2F6C13180D43194B62FFD0895DEF8050E29248A12B057F5C042CC77550F74`
+- Portable ZIP: `FB0D3E3F281719BC6392AD4C0DE481654B9A65103A99739DE7F10F5401A3F712`
+- Source ZIP: `2818A6CCD13FDA40E35719DDFC908BBBBABAD8C499819A16CA5903DCE661D54E`
 
 See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
