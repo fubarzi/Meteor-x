@@ -4,37 +4,33 @@ Windows 64-bit receiver for Meteor-M LRPT weather satellite imagery.
 
 ## Current clean build
 
-- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v2027/METEOR-X-2027-build-2026.12.28.4-Clean-Setup-win64.exe)
-- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v2027/METEOR-X-2027-build-2026.12.28.4-Clean-Portable-win64.zip)
-- [Full source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v2027/METEOR-X-2027-build-2026.12.28.4-Clean-Source.zip)
-- [Release notes](https://github.com/fubarzi/Meteor-x/releases/tag/v2027)
+Version **2027**, build **2026.12.28.14**.
 
-Version 2027, build 2026.12.28.4. New installations start on the 2050 Command Deck. The installer preserves an existing `meteorx.ini`; the portable ZIP uses separate settings. These public packages use generic station settings and contain no personal station details, receiver profiles, recordings, images, logs, or cache.
+- [Windows installer](https://github.com/fubarzi/Meteor-x/releases/download/v2027-2026.12.28.14/METEOR-X-2027-build-2026.12.28.14-Clean-Setup-win64.exe)
+- [Portable ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v2027-2026.12.28.14/METEOR-X-2027-build-2026.12.28.14-Clean-Portable-win64.zip)
+- [Full source ZIP](https://github.com/fubarzi/Meteor-x/releases/download/v2027-2026.12.28.14/METEOR-X-2027-build-2026.12.28.14-Clean-Source.zip)
+- [Release notes](https://github.com/fubarzi/Meteor-x/releases/tag/v2027-2026.12.28.14)
 
-## Weather temperature
+New installations start with the Classic green interface and generic station settings. The installer preserves an existing `meteorx.ini`. Public packages exclude personal station details, receiver profiles, recordings, images, logs, and caches.
 
-To show a nearby measured temperature, set `[weather] bom_observation` in `meteorx.ini` to a Bureau of Meteorology observation feed code. The weather header then shows the station name and local observation time. It refreshes every 10 minutes and labels the Open-Meteo estimate when the station observation is unavailable or stale. The condition and wind continue to use Open-Meteo.
+## Weather and tracking
 
-## 2050 workspace
+The weather bar uses recent Bureau of Meteorology sky, temperature, and wind observations when a nearby feed is configured. Missing or stale observations use a labelled Open-Meteo estimate. The world tracker shares the receiver's TLE cache, avoiding duplicate downloads. M2-3 is yellow and M2-4 is blue; range rings change with in-range and packet reception state.
 
-Drag the divider under **Received Image** downward to make **RF Spectrum** a small titled strip and enlarge the image. Drag it upward to restore the spectrum and waterfall. The size is remembered after restart.
+The header shows published LRPT transmitter status and transmitting channels for M2-3 and M2-4. This is a periodically checked published report, not live satellite telemetry.
 
-## Reception indicators
+## Reception and replay
 
-The orbital globe is blue when tracked satellites are below your local horizon, red during an overhead pass without incoming image packets, and bright green while image packets arrive. It returns to blue after the pass. The RF spectrum and waterfall are aligned. The Signal indicator requires a candidate LRPT carrier during a local pass; a visible RF peak alone does not mean the decoder has locked.
+Enable **Save raw IQ for replay** before a pass to save SigMF `.sigmf-data` and `.sigmf-meta` files. **Replay IQ…** runs them through the decoder and follows the recorded pass on the tracker when the file contains its TLE and station metadata. The tracker returns to live view when replay ends. A bundled alert sounds at pass arrival and replay start.
 
-The example tuner centre is 137.500 MHz, keeping a 137.900 MHz downlink away from the receiver's centre spike. Decoder thresholds are unchanged in this release.
+The received image fits its pane automatically. **Precipitation** is a relative, SatDump-inspired cloud colour view, not a rainfall measurement. The example tuner centre is 137.500 MHz so a 137.900 MHz downlink is clear of the tuner DC spike.
 
-## Raw IQ recording
-
-Enable **Save raw IQ for replay** before a pass. METEOR-X saves a SigMF `.sigmf-data` file with its `.sigmf-meta` companion. Choose **Data → Replay raw IQ…** to run it through the LRPT decoder again. The legacy `.s` importer has been removed.
-
-Set your station coordinates in `meteorx.ini` before using automatic pass scheduling. See the tutorial in the source ZIP for setup details. The full current source is the attached **Full source ZIP** release asset; GitHub's automatic source archive contains only this repository's landing page and licensing documents.
+Set your station coordinates and callsign in `meteorx.ini` before using automatic pass scheduling. See the tutorial in the Full source ZIP for setup details. GitHub's automatic source archive contains this repository's landing documents; the attached Full source ZIP contains the complete application.
 
 ## SHA-256
 
-- Installer: `5B78693C70535F9E3CDA2441A69DB453809E1181DE5E8349AA8AAA2E31BD9870`
-- Portable ZIP: `8B82724BCF9899E969060BBEE71907EB86C8DBC2A7564CB7578733AA99BCCECF`
-- Source ZIP: `33DE3A9E9A21D31A00C36A6EE76A432D73419B947513E41762E0393E3F1D072D`
+- Installer: `68C1ACA97EE8356E190422510D591ED507DB12E5B56A2C29502F06261372185E`
+- Portable ZIP: `8DD37D7FA2227720734DCE8D425B533B214D8EE025548E7E9C79FCD1075213AD`
+- Source ZIP: `882B10E6DD367E2FE0847642F899229378EAD2D87C71251ED642161E318A0278`
 
 See [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
